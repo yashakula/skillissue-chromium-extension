@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "SkillIssue - Coding Problem Assistant",
+  "version": "1.0.0",
+  "description": "Extract coding problems and solutions from various platforms for AI-powered assistance",
+  "permissions": ["activeTab", "scripting", "sidePanel", "storage"],
+  "host_permissions": [
+    "https://leetcode.com/*",
+    "https://www.hackerrank.com/*",
+    "https://www.codewars.com/*",
+    "https://codeforces.com/*",
+    "https://atcoder.jp/*",
+    "https://api.anthropic.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://leetcode.com/problems/*",
+        "https://www.hackerrank.com/challenges/*",
+        "https://www.codewars.com/kata/*",
+        "https://codeforces.com/problemset/problem/*",
+        "https://atcoder.jp/contests/*/tasks/*"
+      ],
+      "js": ["content/content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "background": {
+    "service_worker": "background/service-worker.js"
+  },
+  "action": {
+    "default_title": "SkillIssue Assistant"
+  },
+  "side_panel": {
+    "default_path": "sidepanel/sidepanel.html"
+  }
+}

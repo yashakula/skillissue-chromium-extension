@@ -1,0 +1,199 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SkillIssue - AI Coding Mentor</title>
+    <link rel="stylesheet" href="sidepanel.css" />
+  </head>
+  <body>
+    <div class="sidepanel-container">
+      <!-- Overview State -->
+      <div id="overview-state" class="state-container">
+        <header class="header">
+          <div class="logo">
+            <h1>SkillIssue</h1>
+            <span class="tagline">AI Coding Mentor</span>
+          </div>
+          <button id="settings-btn" class="settings-button" title="Settings" onclick="console.log('Settings clicked via onclick')">
+            <span class="icon">⚙️</span>
+          </button>
+        </header>
+        <div class="problem-card">
+          <div class="problem-header">
+            <h2 id="problem-title">Loading problem...</h2>
+            <div class="problem-meta">
+              <span id="difficulty-badge" class="difficulty-badge">Easy</span>
+              <span id="platform-badge" class="platform-badge">LeetCode</span>
+            </div>
+          </div>
+
+          <div class="problem-description">
+            <p id="problem-desc">Problem description will appear here...</p>
+          </div>
+        </div>
+
+        <div class="code-section">
+          <h3>Your Current Code</h3>
+          <div class="code-preview">
+            <pre
+              id="code-display"
+            ><code>// Your solution will appear here...</code></pre>
+            <div class="code-meta">
+              <span id="code-language">JavaScript</span>
+              <span id="code-lines">0 lines</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="help-section">
+          <button id="help-btn" class="help-button">
+            <span class="icon">💡</span>
+            <span class="text">I Need Help</span>
+          </button>
+
+        </div>
+      </div>
+
+      <!-- Chat State -->
+      <div id="chat-state" class="state-container hidden">
+        <header class="chat-header">
+          <button id="back-btn" class="back-button">
+            <span class="icon">←</span>
+          </button>
+          <div class="problem-context">
+            <h3 id="chat-problem-title">Two Sum</h3>
+            <span id="chat-difficulty" class="difficulty-badge easy">Easy</span>
+          </div>
+        </header>
+
+        <div class="chat-container">
+          <div id="messages-container" class="messages-container">
+            <div class="ai-message">
+              <div class="message-avatar">🤖</div>
+              <div class="message-content">
+                <p>
+                  Hi! I can see you're working on this problem. What
+                  specifically would you like help with?
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="typing-indicator hidden" id="typing-indicator">
+            <div class="message-avatar">🤖</div>
+            <div class="typing-dots">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+          </div>
+
+          <div class="input-container">
+            <div class="quick-suggestions" id="quick-suggestions">
+              <button class="suggestion-btn">Give me a hint</button>
+              <button class="suggestion-btn">Explain the approach</button>
+              <button class="suggestion-btn">What's wrong with my code?</button>
+            </div>
+
+            <div class="chat-actions" id="chat-actions">
+              <button id="review-code-btn" class="review-code-button">
+                <span class="icon">🔍</span>
+                <span class="text">Review My Code</span>
+              </button>
+            </div>
+
+            <div class="input-wrapper">
+              <textarea
+                id="chat-input"
+                placeholder="Ask about the problem, your approach, or anything else..."
+                rows="3"
+              ></textarea>
+              <button id="send-btn" class="send-button">
+                <span class="icon">→</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Loading State -->
+      <div id="loading-state" class="state-container loading-container">
+        <div class="spinner"></div>
+        <p>Loading problem data...</p>
+      </div>
+
+    <!-- Error State -->
+    <div id="error-state" class="state-container error-container hidden">
+      <div class="error-icon">⚠️</div>
+      <h3>Oops! Something went wrong</h3>
+      <p id="error-message">Please make sure you're on a LeetCode problem page.</p>
+      <button id="retry-btn" class="retry-button">Try Again</button>
+    </div>
+
+    <!-- Settings State -->
+    <div id="settings-state" class="state-container settings-container hidden">
+      <header class="settings-header">
+        <button id="settings-back-btn" class="back-button">
+          <span class="icon">←</span>
+        </button>
+        <h2>Settings</h2>
+      </header>
+
+      <div class="settings-content">
+        <div class="setting-section">
+          <h3>AI Provider</h3>
+          <div class="provider-info">
+            <div class="provider-card">
+              <span class="provider-name">Claude Sonnet 3.5</span>
+              <span class="provider-desc">Optimized for coding assistance and problem-solving</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="setting-section">
+          <h3>API Configuration</h3>
+          <div class="api-config">
+            <label for="api-key">API Key</label>
+            <div class="input-group">
+              <input 
+                type="password" 
+                id="api-key" 
+                placeholder="Enter your API key..."
+                class="api-key-input"
+              >
+              <button id="toggle-key-visibility" class="toggle-btn" type="button">
+                <span class="icon">👁️</span>
+              </button>
+            </div>
+            <p class="input-help">
+              Your API key is stored locally and never shared. 
+              <a href="https://console.anthropic.com/" id="get-api-key-link" target="_blank">Get Claude API key</a>
+            </p>
+          </div>
+        </div>
+
+
+
+        <div class="settings-actions">
+          <button id="save-settings" class="save-button">
+            <span class="icon">💾</span>
+            <span>Save Settings</span>
+          </button>
+          <button id="test-connection" class="test-button">
+            <span class="icon">🔗</span>
+            <span>Test Connection</span>
+          </button>
+        </div>
+
+        <div class="settings-status hidden" id="settings-status">
+          <p id="status-message"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+    </div>
+
+    <script src="sidepanel.js"></script>
+  </body>
+</html>
